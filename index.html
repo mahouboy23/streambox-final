@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamBox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-intro">
+      <p class="eyebrow">StreamBox</p>
+      <h1>Movie browsing for your next watch.</h1>
+      <p>Sign in to browse movies, search the catalog, and open movie details.</p>
+    </div>
+
+    <div class="auth-forms">
+      <form class="auth-card" id="signInForm">
+        <h2>Sign In</h2>
+
+        <label for="signInEmail">Email</label>
+        <input type="email" id="signInEmail" name="email" autocomplete="email" required />
+
+        <label for="signInPassword">Password</label>
+        <input type="password" id="signInPassword" name="password" autocomplete="current-password" required />
+
+        <p class="form-message" id="signInMessage" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <form class="auth-card" id="signUpForm">
+        <h2>Create Account</h2>
+
+        <label for="signUpEmail">Email</label>
+        <input type="email" id="signUpEmail" name="email" autocomplete="email" required />
+
+        <label for="signUpPassword">Password</label>
+        <input type="password" id="signUpPassword" name="password" autocomplete="new-password" required />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required />
+
+        <p class="form-message" id="signUpMessage" aria-live="polite"></p>
+        <button type="submit" class="btn-secondary">Sign Up</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-screen hidden" id="appScreen">
+    <header class="site-header">
+      <a class="logo" href="#movies">StreamBox</a>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation">
+        &#9776;
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#movies">Movies</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="user-actions">
+        <span class="user-email" id="userEmail">Signed in user</span>
+        <button class="btn-quiet" id="signOutBtn" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="movies-section" id="movies">
+        <div class="section-heading">
+          <p class="eyebrow">Browse</p>
+          <h2>Movies</h2>
+          <p>Movie cards will be loaded from TMDB after the API integration is connected.</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="sr-only" for="search">Search movies</label>
+          <input type="search" id="search" placeholder="Search movies..." autocomplete="off" />
+        </div>
+
+        <p class="state-message" id="stateMessage" aria-live="polite">
+          Connect Supabase and TMDB to load the movie catalog.
+        </p>
+
+        <div class="grid" id="movieGrid"></div>
+      </section>
+
+      <section class="about-section" id="about">
+        <h2>About StreamBox</h2>
+        <p>
+          StreamBox is a responsive movie browsing project built with HTML, CSS,
+          JavaScript, Supabase, and TMDB.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 StreamBox</p>
+    </footer>
+  </div>
+
+  <dialog class="movie-modal" id="movieModal">
+    <button class="close-btn" id="closeModal" type="button" aria-label="Close modal">
+      &times;
+    </button>
+
+    <div class="modal-poster" id="modalPoster"></div>
+
+    <div class="modal-content">
+      <p class="modal-genre" id="modalGenre">Genre</p>
+      <h2 id="modalTitle">Movie title</h2>
+      <p id="modalDescription">Movie details will appear here.</p>
+
+      <div class="modal-meta">
+        <span id="modalYear">Year</span>
+        <span id="modalRating">Rating</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
