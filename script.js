@@ -1,3 +1,5 @@
+import { signUpUser, signInUser, signOutUser, getCurrentUser } from "./auth.js";
+
 const authScreen = document.getElementById("authScreen");
 const appScreen = document.getElementById("appScreen");
 const signInForm = document.getElementById("signInForm");
@@ -18,15 +20,20 @@ const closeModal = document.getElementById("closeModal");
 
 init();
 
-function init() {
+async function init() {
   bindEvents();
-  showLoggedOutView();
+  const user = await getCurrentUser();
+  if (user) {
+    showLoggedInView(user.email);
+  } else {
+    showLoggedOutView();
+  }
 }
 
 function bindEvents() {
   signInForm.addEventListener("submit", handleSignIn);
   signUpForm.addEventListener("submit", handleSignUp);
-  signOutBtn.addEventListener("click", showLoggedOutView);
+  signOutBtn.addEventListener("click", handleSignOut);
 
   menuBtn.addEventListener("click", () => {
     navLinks.classList.toggle("show");
@@ -51,17 +58,67 @@ function bindEvents() {
   });
 }
 
-function handleSignIn(event) {
+async function handleSignIn(event) {
   event.preventDefault();
-  setMessage(signInMessage, "Supabase sign-in will be connected in auth.js.");
+  const email = signInForm.querySelector("input[type='email']").value.trim();
+  const password = signInForm.querySelector("input[type='password']").value;
+  const btn = signInForm.querySelector("button[type='submit']");
 
-  // Temporary preview so the protected layout can be checked before auth is connected.
-  showLoggedInView("demo.user@example.com");
+  if (!email || !password) {
+    setMessage(signInMessage, "Please enter your email and password.", "error");
+    return;
+  }
+
+  setButtonLoading(btn, true, "Signing in...", "Sign In");
+  try {
+    const data = await signInUser(email, password);
+    signInForm.reset();
+    setMessage(signInMessage, "");
+    showLoggedInView(data.user.email);
+  } catch (error) {
+    setMessage(signInMessage, getErrorMessage(error), "error");
+  } finally {
+    setButtonLoading(btn, false, "Signing in...", "Sign In");
+  }
 }
 
-function handleSignUp(event) {
+async function handleSignUp(event) {
   event.preventDefault();
-  setMessage(signUpMessage, "Supabase sign-up will be connected in auth.js.");
+  const email = signUpForm.querySelector("input[type='email']").value.trim();
+  const inputs = signUpForm.querySelectorAll("input[type='password']");
+  const password = inputs[0].value;
+  const confirmPassword = inputs[1].value;
+  const btn = signUpForm.querySelector("button[type='submit']");
+
+  if (password !== confirmPassword) {
+    setMessage(signUpMessage, "Passwords do not match.", "error");
+    return;
+  }
+
+  if (password.length < 6) {
+    setMessage(signUpMessage, "Password must be at least 6 characters.", "error");
+    return;
+  }
+
+  setButtonLoading(btn, true, "Creating account...", "Sign Up");
+  try {
+    await signUpUser(email, password);
+    setMessage(signUpMessage, "Account created! You can now sign in.", "success");
+    signUpForm.reset();
+  } catch (error) {
+    setMessage(signUpMessage, getErrorMessage(error), "error");
+  } finally {
+    setButtonLoading(btn, false, "Creating account...", "Sign Up");
+  }
+}
+
+async function handleSignOut() {
+  try {
+    await signOutUser();
+    showLoggedOutView();
+  } catch (error) {
+    console.error("Sign out error:", error.message);
+  }
 }
 
 function showLoggedInView(email) {
@@ -92,4 +149,17 @@ function showState(message) {
 
 function setMessage(element, message) {
   element.textContent = message;
+}
+
+function setButtonLoading(button, isLoading, loadingText, normalText) {
+  button.disabled = isLoading;
+  button.textContent = isLoading ? loadingText : normalText;
+}
+
+function getErrorMessage(error) {
+  if (!error) return "Something went wrong.";
+  if (error.message.includes("Invalid login")) return "Wrong email or password.";
+  if (error.message.includes("already registered")) return "This email is already registered.";
+  if (error.message.includes("Password should")) return "Password must be at least 6 characters.";
+  return error.message;
 }
