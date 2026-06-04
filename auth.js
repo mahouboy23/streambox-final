@@ -19,18 +19,28 @@ export function createSupabaseClient() {
   return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
-export async function signUpUser() {
-  throw new Error("Supabase sign-up is not implemented yet.");
+export async function signUpUser(email, password) {
+  const supabase = createSupabaseClient();
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) throw error;
+  return data;
 }
 
-export async function signInUser() {
-  throw new Error("Supabase sign-in is not implemented yet.");
+export async function signInUser(email, password) {
+  const supabase = createSupabaseClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return data;
 }
 
 export async function signOutUser() {
-  throw new Error("Supabase sign-out is not implemented yet.");
+  const supabase = createSupabaseClient();
+  const { error } = await supabase.auth.signOut();
+  if (error) throw error;
 }
 
 export async function getCurrentUser() {
-  throw new Error("Supabase session detection is not implemented yet.");
+  const supabase = createSupabaseClient();
+  const { data } = await supabase.auth.getSession();
+  return data.session ? data.session.user : null;
 }

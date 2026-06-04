@@ -76,3 +76,17 @@ http://127.0.0.1:5173/
 - Connect TMDB popular movies, search, and movie details.
 - Improve movie cards, modal content, loading states, and responsive polish.
 - Test the full app flow with real API keys.
+
+
+## Security Note
+
+`config.js` is ignored by Git and must never be committed to GitHub.
+It contains private API keys that must stay only on your local machine.
+
+Only two keys are used in this frontend:
+- **Supabase anon public key** — safe for frontend use
+- **TMDB API key** — public read-only access
+
+The Supabase **service role key** must NEVER be placed in frontend code.
+It has full database permissions and would be visible to anyone
+who opens the browser developer tools.
