@@ -20,7 +20,12 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   background: var(--page-bg);
   color: var(--background);
 }
@@ -395,4 +400,131 @@ button {
     flex-direction: column;
     gap: 0.5rem;
   }
+}
+
+.movie-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-poster {
+  height: 300px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.card-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-poster-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.card-body {
+  padding: 0.9rem;
+}
+
+.card-genre {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 0.3rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+}
+
+.card-meta {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-year,
+.card-rating {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.card-overview {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.toolbar select {
+  border: 2px solid #d9e2ec;
+  border-radius: 6px;
+  padding: 0.85rem 0.95rem;
+  font: inherit;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar select:focus {
+  border-color: var(--brand);
+}
+
+.load-more-wrap {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.modal-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trailer-box {
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f5f9;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.trailer-box iframe {
+  width: 100%;
+  height: 280px;
+  border: none;
 }
