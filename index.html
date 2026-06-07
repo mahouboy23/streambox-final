@@ -10,15 +10,38 @@
     <section class="auth-screen" id="authScreen">
       <div class="auth-intro">
         <p class="eyebrow">StreamBox</p>
-        <h1>Movie browsing for your next watch.</h1>
+        <h1>Find your next watch.</h1>
         <p>
-          Sign in to browse movies, search the catalog, and open movie details.
+          Browse live movie data, search titles, and open details after signing
+          in.
         </p>
       </div>
 
-      <div class="auth-forms">
-        <form class="auth-card" id="signInForm">
-          <h2>Sign In</h2>
+      <div class="auth-panel">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button
+            class="auth-tab active"
+            type="button"
+            data-auth-view="signIn"
+            aria-selected="true"
+          >
+            Sign In
+          </button>
+          <button
+            class="auth-tab"
+            type="button"
+            data-auth-view="signUp"
+            aria-selected="false"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <form class="auth-card" id="signInForm" data-auth-panel="signIn">
+          <div class="auth-card-heading">
+            <h2>Welcome Back</h2>
+            <p>Use your StreamBox account to continue.</p>
+          </div>
 
           <label for="signInEmail">Email</label>
           <input
@@ -40,10 +63,22 @@
 
           <p class="form-message" id="signInMessage" aria-live="polite"></p>
           <button type="submit" class="btn-primary">Sign In</button>
+
+          <p class="auth-swap">
+            New to StreamBox?
+            <button type="button" data-auth-view="signUp">Create account</button>
+          </p>
         </form>
 
-        <form class="auth-card" id="signUpForm">
-          <h2>Create Account</h2>
+        <form
+          class="auth-card hidden"
+          id="signUpForm"
+          data-auth-panel="signUp"
+        >
+          <div class="auth-card-heading">
+            <h2>Create Account</h2>
+            <p>Start browsing movies with your team demo account.</p>
+          </div>
 
           <label for="signUpEmail">Email</label>
           <input
@@ -74,6 +109,11 @@
 
           <p class="form-message" id="signUpMessage" aria-live="polite"></p>
           <button type="submit" class="btn-secondary">Sign Up</button>
+
+          <p class="auth-swap">
+            Already have an account?
+            <button type="button" data-auth-view="signIn">Sign in</button>
+          </p>
         </form>
       </div>
     </section>
@@ -107,25 +147,33 @@
       <main>
         <section class="movies-section" id="movies">
           <div class="section-heading">
-            <p class="eyebrow">Browse</p>
-            <h2>Movies</h2>
+            <div>
+              <p class="eyebrow">Browse</p>
+              <h2>Movies</h2>
+            </div>
             <p>
-              Movie cards will be loaded from TMDB after the API integration is
-              connected.
+              Search TMDB movies, filter by genre, and open details from each
+              card.
             </p>
           </div>
 
           <div class="toolbar">
-            <label class="sr-only" for="search">Search movies</label>
-            <input
-              type="search"
-              id="search"
-              placeholder="Search movies..."
-              autocomplete="off"
-            />
-            <select id="genreSelect">
-              <option value="">All Genres</option>
-            </select>
+            <div class="toolbar-field search-field">
+              <label for="search">Search</label>
+              <input
+                type="search"
+                id="search"
+                placeholder="Movie title..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="toolbar-field">
+              <label for="genreSelect">Genre</label>
+              <select id="genreSelect">
+                <option value="">All Genres</option>
+              </select>
+            </div>
           </div>
 
           <p class="state-message" id="stateMessage" aria-live="polite">
