@@ -112,8 +112,16 @@ function bindEvents() {
     openModal(card.dataset.movieId);
   });
 
-  closeModal.addEventListener("click", () => {
-    movieModal.close();
+  closeModal.addEventListener("click", closeMovieModal);
+
+  movieModal.addEventListener("click", (event) => {
+    if (event.target === movieModal) {
+      closeMovieModal();
+    }
+  });
+
+  movieModal.addEventListener("cancel", () => {
+    clearTrailer();
   });
 }
 
@@ -299,7 +307,7 @@ function createMovieCard(movie) {
     <div class="card-poster">
       ${
         posterUrl
-          ? `<img src="${posterUrl}" alt="${movie.title} poster" loading="lazy" />`
+          ? `<img src="${posterUrl}" alt="${movie.title} poster" loading="lazy" decoding="async" />`
           : `<div class="card-poster-placeholder">No Image</div>`
       }
     </div>
@@ -329,15 +337,17 @@ async function openModal(movieId) {
   modalGenre.textContent = "";
   modalRuntime.textContent = "";
   modalPoster.innerHTML = "";
+  modalPoster.style.background = "";
   trailerBox.innerHTML = "Loading trailer...";
   movieModal.showModal();
+  movieModal.scrollTop = 0;
 
   try {
     const movie = await fetchMovieDetails(movieId);
     const posterUrl = getPosterUrl(movie.poster_path);
 
     if (posterUrl) {
-      modalPoster.innerHTML = `<img src="${posterUrl}" alt="${movie.title} poster" />`;
+      modalPoster.innerHTML = `<img src="${posterUrl}" alt="${movie.title} poster" decoding="async" />`;
     } else {
       modalPoster.style.background = "linear-gradient(135deg, #f97316, #14b8a6)";
     }
@@ -370,12 +380,22 @@ async function openModal(movieId) {
         <iframe
           src="https://www.youtube.com/embed/${trailer.key}"
           title="Movie trailer"
+          loading="lazy"
           allowfullscreen>
         </iframe>`;
     }
   } catch (error) {
     trailerBox.textContent = "Trailer could not be loaded.";
   }
+}
+
+function closeMovieModal() {
+  clearTrailer();
+  movieModal.close();
+}
+
+function clearTrailer() {
+  trailerBox.innerHTML = "";
 }
 
 function findTrailer(videos) {
