@@ -122,6 +122,7 @@ function bindEvents() {
 
   movieModal.addEventListener("cancel", () => {
     clearTrailer();
+    unlockPageScroll();
   });
 }
 
@@ -339,6 +340,7 @@ async function openModal(movieId) {
   modalPoster.innerHTML = "";
   modalPoster.style.background = "";
   trailerBox.innerHTML = "Loading trailer...";
+  lockPageScroll();
   movieModal.showModal();
   movieModal.scrollTop = 0;
 
@@ -392,10 +394,19 @@ async function openModal(movieId) {
 function closeMovieModal() {
   clearTrailer();
   movieModal.close();
+  unlockPageScroll();
 }
 
 function clearTrailer() {
   trailerBox.innerHTML = "";
+}
+
+function lockPageScroll() {
+  document.body.classList.add("modal-open");
+}
+
+function unlockPageScroll() {
+  document.body.classList.remove("modal-open");
 }
 
 function findTrailer(videos) {
